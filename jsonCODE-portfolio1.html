@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jsonCODE — Разработка сайтов, интерфейсов и веб-приложений</title>
+<meta name="description" content="jsonCODE — разработка сайтов, интерфейсов и веб-приложений под ключ. Чистый HTML/CSS/JS, адаптив, интерактив на Canvas. Связь — Telegram.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS — ЧЁРНО-БЕЛАЯ ПАЛИТРА
+   ============================================================ */
+:root{
+  --bg:#0a0a0a;
+  --panel:#131313;
+  --panel-2:#1a1a1a;
+  --line:#282828;
+  --line-strong:#424242;
+  --text:#f0f0f0;
+  --muted:#909090;
+  --accent:#ffffff;      /* чистый белый — акценты, кнопки */
+  --accent-2:#d0d0d0;    /* светло-серый — вторичные акценты */
+  --danger:#c8c8c8;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r:4px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 500px at 50% -10%, rgba(255,255,255,.04), transparent 70%);
+}
+img,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:rgba(255,255,255,.2);color:#fff}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.section{padding:88px 0;border-bottom:1px solid var(--line)}
+.section:last-of-type{border-bottom:none}
+
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sec-idx{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--text);
+  border:1px solid var(--line);padding:4px 9px;border-radius:2px;background:var(--panel);
+}
+.sec-head h2{font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:700;letter-spacing:-.02em}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:24px}
+.sec-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted)}
+.lead{color:var(--muted);max-width:760px;font-size:1.02rem;margin-bottom:38px}
+code{
+  font-family:var(--mono);font-size:.88em;color:#d0d0d0;
+  background:#1a1a1a;padding:2px 6px;border-radius:3px;border:1px solid #2a2a2a;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(10,10,10,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:22px;height:66px;position:relative}
+.brand{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.brand-mark{font-family:var(--mono);font-weight:700;font-size:1.05rem;letter-spacing:-.02em;color:#f0f0f0}
+.brand-mark .accent{color:#a0a0a0}
+.status{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);
+  border:1px solid var(--line);padding:4px 8px;border-radius:2px;background:var(--panel);
+  white-space:nowrap;
+}
+.dot{
+  width:6px;height:6px;border-radius:50%;background:#ffffff;
+  box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}
+  70%{box-shadow:0 0 0 7px rgba(255,255,255,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
+}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);
+  padding:8px 12px;border-radius:2px;transition:color .18s,background .18s;white-space:nowrap;
+}
+.nav a:hover{color:var(--text);background:var(--panel)}
+.header-cta{flex-shrink:0}
+.burger{
+  display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:2px;
+  align-items:center;justify-content:center;flex-direction:column;gap:4px;background:var(--panel);
+}
+.burger i{display:block;width:16px;height:1.5px;background:var(--text);transition:transform .2s,opacity .2s}
+.burger.open i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+/* ============================================================
+   BUTTONS — разные оттенки
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  padding:14px 22px;border:1px solid var(--line-strong);border-radius:2px;
+  background:#1a1a1a;color:var(--text);cursor:pointer;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.btn:hover{
+  transform:translateY(-2px);
+  background:#242424;
+  border-color:#f0f0f0;
+  color:#ffffff;
+}
+.btn:active{transform:translateY(0)}
+.btn-primary{
+  background:#f0f0f0;
+  border-color:#f0f0f0;
+  color:#0a0a0a;
+  font-weight:700;
+}
+.btn-primary:hover{
+  background:#ffffff;
+  border-color:#ffffff;
+  color:#0a0a0a;
+  box-shadow:0 10px 34px -14px rgba(255,255,255,.45);
+}
+.btn-sm{padding:10px 16px;font-size:11.5px}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;overflow:hidden;padding:104px 0 84px;border-bottom:1px solid var(--line)}
+.hero::before{
+  content:'';position:absolute;top:-46%;left:50%;transform:translateX(-50%);
+  width:1000px;height:1000px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.06),transparent 62%);
+}
+.hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(circle at 50% 26%,#000 0%,transparent 74%);
+  mask-image:radial-gradient(circle at 50% 26%,#000 0%,transparent 74%);
+}
+.hero .wrap{position:relative;z-index:2}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted);
+  border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:2px;margin-bottom:28px;
+}
+.hero-title{
+  font-size:clamp(2.05rem,5.4vw,4rem);line-height:1.06;letter-spacing:-.035em;
+  font-weight:800;max-width:960px;margin-bottom:24px;color:#d8d8d8;
+}
+.hero-title .accent{color:#ffffff}
+.hero-sub{color:var(--muted);font-size:clamp(.98rem,1.6vw,1.14rem);max-width:660px;margin-bottom:40px;line-height:1.65}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.hero-meta{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:22px;max-width:820px;
+}
+.hero-meta b{color:var(--text);font-weight:500}
+.hero-meta .sep{color:var(--line-strong)}
+
+/* ============================================================
+   TILES
+   ============================================================ */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tile{background:var(--panel);padding:26px 22px;transition:background .2s}
+.tile:hover{background:var(--panel-2)}
+.tile b{display:block;font-family:var(--mono);font-size:clamp(1.4rem,3vw,1.9rem);color:var(--text);letter-spacing:-.03em;margin-bottom:6px}
+.tile span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 24px 22px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  display:flex;flex-direction:column;
+}
+.card::before,.card::after{content:'';position:absolute;width:12px;height:12px;border:1px solid transparent;opacity:0;transition:opacity .22s ease}
+.card::before{top:-1px;left:-1px;border-top-color:var(--text);border-left-color:var(--text)}
+.card::after{bottom:-1px;right:-1px;border-bottom-color:var(--text);border-right-color:var(--text)}
+.card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 26px 50px -32px #000}
+.card:hover::before,.card:hover::after{opacity:1}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-idx{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
+.card-tag{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#c8c8c8;
+  border:1px solid #333;background:#1e1e1e;
+  padding:4px 8px;border-radius:2px;
+}
+.card h3{font-size:1.16rem;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
+.card-desc{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:22px}
+.spec{margin-top:auto;border-top:1px solid var(--line);padding-top:6px}
+.spec-row{
+  display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  padding:9px 0;border-bottom:1px dashed rgba(40,40,40,.9);
+  font-family:var(--mono);font-size:11.5px;
+}
+.spec-row:last-child{border-bottom:none}
+.spec-row span{color:var(--muted);letter-spacing:.03em;flex-shrink:0}
+.spec-row b{color:var(--text);font-weight:500;text-align:right;letter-spacing:.01em}
+.spec-row b.accent{color:#ffffff;font-weight:700}
+
+/* ============================================================
+   GAME
+   ============================================================ */
+.game-shell{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  box-shadow:0 40px 80px -60px #000;
+}
+.game-hud{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel-2);
+}
+.hud-block{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.hud-lbl{color:var(--muted);font-size:9.5px;letter-spacing:.14em}
+.hud-val{color:var(--text);font-weight:700;font-size:12.5px;min-width:22px}
+.hp-bar{width:88px;height:7px;background:#1c1c1c;border:1px solid var(--line);border-radius:1px;overflow:hidden}
+.hp-bar i{display:block;height:100%;width:100%;background:#f0f0f0;transition:width .16s linear,background .3s}
+.hp-bar i.critical{animation:hpPulse .7s infinite}
+@keyframes hpPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hud-actions{margin-left:auto;display:flex;gap:7px}
+.gbtn{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:7px 13px;border:1px solid var(--line-strong);border-radius:2px;background:#0a0a0a;
+  color:var(--muted);transition:all .16s ease;
+}
+.gbtn:hover{color:#ffffff;border-color:#f0f0f0;background:#1e1e1e}
+.gbtn:active{transform:translateY(1px)}
+
+.canvas-wrap{position:relative;background:#090909}
+#gameCanvas{width:100%;height:clamp(340px,60vh,560px);touch-action:none;cursor:crosshair;display:block}
+
+.game-overlay{
+  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  background:rgba(9,9,9,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:22px;text-align:center;z-index:5;
+}
+.game-overlay.show{display:flex}
+.ov-panel{max-width:560px;width:100%;animation:ovIn .28s ease}
+@keyframes ovIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ov-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:#ffffff;margin-bottom:12px}
+.ov-kicker.danger{color:#d0d0d0}
+.ov-panel h3{font-size:clamp(1.35rem,3.4vw,2rem);font-weight:800;letter-spacing:-.025em;margin-bottom:12px}
+.ov-text{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:22px}
+.ov-text b{color:var(--text)}
+.ov-stats{display:flex;justify-content:center;gap:34px;margin:20px 0 24px;flex-wrap:wrap}
+.ov-stats div{display:flex;flex-direction:column;gap:3px}
+.ov-stats span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted)}
+.ov-stats b{font-family:var(--mono);font-size:1.5rem;color:#ffffff;letter-spacing:-.02em}
+.ov-board{margin:18px 0 22px;border:1px solid var(--line);border-radius:3px;background:rgba(19,19,19,.85);padding:12px 14px}
+.ov-board-title{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-bottom:9px;text-align:left}
+.ov-row{
+  display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);
+  padding:5px 0;border-bottom:1px dashed rgba(40,40,40,.8);text-align:left;
+}
+.ov-row:last-child{border-bottom:none}
+.ov-row b{color:var(--text);font-weight:700}
+.ov-row.empty{display:block;text-align:center;padding:10px 0}
+
+.up-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 18px}
+.up-card{
+  display:flex;flex-direction:column;gap:7px;text-align:left;
+  background:#0a0a0a;border:1px solid #383838;border-radius:3px;padding:16px 14px;
+  transition:all .16s ease;
+}
+.up-card:hover{border-color:#f0f0f0;background:#1e1e1e;transform:translateY(-2px)}
+.up-name{font-family:var(--mono);font-size:12px;font-weight:700;color:#ffffff;letter-spacing:.02em}
+.up-desc{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+.game-foot{
+  display:flex;gap:18px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--muted);background:var(--panel-2);
+}
+.game-foot b{color:var(--text);font-weight:500}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;
+  padding:10px 16px;border:1px solid var(--line);border-radius:2px;background:#1a1a1a;
+  color:var(--muted);transition:all .16s ease;
+}
+.tab:hover{color:#f0f0f0;border-color:var(--line-strong);background:#242424}
+.tab.active{color:#0a0a0a;background:#f0f0f0;border-color:#f0f0f0;font-weight:700}
+
+.faq-item{
+  border:1px solid var(--line);background:var(--panel);border-radius:var(--r);
+  margin-bottom:10px;overflow:hidden;transition:border-color .18s ease;
+}
+.faq-item[open]{border-color:var(--line-strong)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:14.5px;font-weight:500;transition:color .16s ease;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:#ffffff}
+.faq-item summary::after{
+  content:'+';font-family:var(--mono);font-size:17px;color:#e0e0e0;
+  line-height:1;flex-shrink:0;transition:transform .2s ease;
+}
+.faq-item[open] summary::after{content:'−';transform:rotate(180deg)}
+.faq-ans{padding:0 20px 20px;color:var(--muted);font-size:14px;line-height:1.72;max-width:900px}
+.faq-ans b{color:var(--text);font-weight:600}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{border-top:1px solid var(--line);background:#0a0a0a;padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.footer-brand .brand-mark{font-size:1.2rem;display:block;margin-bottom:12px}
+.footer-brand p{color:var(--muted);font-size:13px;line-height:1.7;max-width:320px}
+.footer-col h4{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--muted);
+  text-transform:uppercase;margin-bottom:16px;font-weight:500;
+}
+.footer-col a,.footer-col button{
+  display:block;font-size:13px;color:var(--text);margin-bottom:11px;text-align:left;
+  transition:color .16s ease;font-family:var(--sans);
+}
+.footer-col a:hover,.footer-col button:hover{color:#ffffff}
+.footer-col .mono-link{font-family:var(--mono);font-size:12px}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em;
+}
+.footer-bottom a{color:#e0e0e0;transition:opacity .16s}
+.footer-bottom a:hover{opacity:.7}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal{
+  position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+  padding:22px;background:rgba(4,4,4,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.modal.open{display:flex;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  position:relative;width:100%;max-width:720px;max-height:86vh;overflow-y:auto;
+  background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--r);
+  padding:34px 32px 30px;animation:ovIn .24s ease;
+}
+.modal-box::-webkit-scrollbar{width:8px}
+.modal-box::-webkit-scrollbar-track{background:var(--bg)}
+.modal-box::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:4px}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;
+  border:1px solid var(--line);border-radius:2px;color:var(--muted);
+  font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;
+  transition:all .16s ease;
+}
+.modal-close:hover{color:#ffffff;border-color:#f0f0f0}
+.modal-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#d0d0d0;margin-bottom:12px}
+.modal-box h3{font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:700;letter-spacing:-.02em;margin-bottom:22px;padding-right:40px}
+.modal-body p{color:var(--muted);font-size:13.5px;line-height:1.75;margin-bottom:14px}
+.modal-body p b{color:var(--text);font-weight:600}
+.modal-body ol{padding-left:20px;margin-bottom:16px}
+.modal-body li{color:var(--muted);font-size:13.5px;line-height:1.75;margin-bottom:9px}
+.modal-body li b{color:var(--text);font-weight:600}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1040px){
+  .cards{grid-template-columns:1fr;gap:16px}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .nav{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:var(--panel);border-bottom:1px solid var(--line);padding:10px 24px 18px;
+    display:none;gap:2px;box-shadow:0 24px 40px -30px #000;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:11px 8px;font-size:13px;border-bottom:1px solid rgba(40,40,40,.6)}
+  .nav a:last-child{border-bottom:none}
+  .burger{display:flex}
+  .header-cta{display:none}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .section{padding:64px 0}
+  .hero{padding:70px 0 60px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .up-grid{grid-template-columns:1fr}
+  .hud-actions{margin-left:0;width:100%}
+  .gbtn{flex:1;text-align:center}
+  .game-hud{gap:14px}
+  .hero-actions .btn{flex:1 1 100%}
+  .ov-stats{gap:22px}
+  .modal-box{padding:28px 20px 24px}
+  .hero-meta{gap:8px;font-size:10.5px}
+}
+@media (max-width:520px){
+  .tiles{grid-template-columns:1fr}
+  .status{display:none}
+  .tabs{gap:6px}
+  .tab{font-size:10.5px;padding:9px 12px}
+  .game-foot{gap:10px;font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="jsonCODE — на главную">
+      <span class="brand-mark">json<span class="accent">CODE</span></span>
+      <span class="status"><span class="dot"></span>AVAILABLE FOR WORK</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#about">О проекте</a>
+      <a href="#stack">Стек и ТТХ</a>
+      <a href="#game">Демо-игра</a>
+      <a href="#faq">FAQ</a>
+      <a href="#terms">Условия</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm header-cta" href="https://t.me/jasssonWILD" target="_blank" rel="noopener noreferrer">Связаться в Telegram</a>
+
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" type="button">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-kicker"><span class="dot"></span> SYSTEM ONLINE · BUILD 2026.01</div>
+
+    <h1 class="hero-title">
+      <span class="accent">jsonCODE</span> — Разработка сайтов, интерфейсов и&nbsp;веб-приложений
+    </h1>
+
+    <p class="hero-sub">
+      Создаю быстрые, стильные и продуманные сайты под ключ. Сам сайт — демонстрация моего подхода
+      к коду, дизайну и интерактиву.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://t.me/jasssonWILD" target="_blank" rel="noopener noreferrer">Обсудить проект в Telegram</a>
+      <a class="btn" href="#game" id="heroPlay">Запустить 2D-игру</a>
+    </div>
+
+    <div class="hero-meta">
+      <span>Статус: <b>Принимаю заказы</b></span>
+      <span class="sep">·</span>
+      <span>Бюджет: <b>от 500 ₽</b></span>
+      <span class="sep">·</span>
+      <span>Связь: <b>только Telegram</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== О ПРОЕКТЕ ==================== -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-idx">01</span>
+      <h2>О проекте</h2>
+      <span class="sec-line"></span>
+      <span class="sec-tag">APPROACH</span>
+    </div>
+
+    <p class="lead">
+      jsonCODE — это не шаблон и не конструктор. Каждый проект собирается вручную: чистый код,
+      аккуратная типографика, продуманные состояния интерфейса и интерактив, который одинаково
+      хорошо работает на десктопе и на телефоне. Никаких лишних библиотек — только то, что реально
+      нужно задаче.
+    </p>
+
+    <div class="tiles">
+      <div class="tile"><b>100%</b><span>Адаптивная вёрстка под все устройства</span></div>
+      <div class="tile"><b>0</b><span>Тяжёлых CMS и конструкторов</span></div>
+      <div class="tile"><b>&lt;1s</b><span>Ориентир по времени загрузки</span></div>
+      <div class="tile"><b>1:1</b><span>Дизайн под конкретную задачу</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== СТЕК И ТТХ ==================== -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-idx">02</span>
+      <h2>Стек и возможности</h2>
+      <span class="sec-line"></span>
+      <span class="sec-tag">SPECIFICATIONS</span>
+    </div>
+
+    <p class="lead">
+      Три формата работы — от компактного одностраничника до сложного интерактивного интерфейса.
+      Стоимость в карточках — ориентир; итоговая цена всегда определяется индивидуально после
+      обсуждения задачи в Telegram.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-idx">01</span>
+          <span class="card-tag">LANDING</span>
+        </div>
+        <h3>Landing Page / Визитка</h3>
+        <p class="card-desc">
+          Одностраничник под услугу или личный бренд: структура, анимации появления блоков,
+          аккуратная сетка, полный адаптив.
+        </p>
+        <div class="spec">
+          <div class="spec-row"><span>Стек</span><b>HTML5 · CSS3 · Vanilla JS</b></div>
+          <div class="spec-row"><span>Анимации</span><b>CSS · Intersection Observer</b></div>
+          <div class="spec-row"><span>Адаптивность</span><b>Mobile + Tablet + Desktop</b></div>
+          <div class="spec-row"><span>Сроки</span><b>от 5 часов до 2 дней</b></div>
+          <div class="spec-row"><span>Цена</span><b class="accent">Индивидуально, от 500 ₽</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-idx">02</span>
+          <span class="card-tag">INTERACTIVE</span>
+        </div>
+        <h3>Интерактивный веб / Портфолио</h3>
+        <p class="card-desc">
+          Сайт с живыми элементами: скролл-анимации, кастомные переходы, Canvas-эффекты,
+          интерактивные блоки и микро-взаимодействия.
+        </p>
+        <div class="spec">
+          <div class="spec-row"><span>Стек</span><b>HTML5 · CSS3 · JS · Canvas</b></div>
+          <div class="spec-row"><span>Интерактив</span><b>Частицы · Параллакс · Ховеры</b></div>
+          <div class="spec-row"><span>Адаптивность</span><b>Mobile + Tablet + Desktop</b></div>
+          <div class="spec-row"><span>Сроки</span><b>от 5 часов до 2 дней</b></div>
+          <div class="spec-row"><span>Цена</span><b class="accent">Индивидуально, от 500 ₽</b></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-idx">03</span>
+          <span class="card-tag">WEB APP</span>
+        </div>
+        <h3>Сложный UI / Веб-приложение</h3>
+        <p class="card-desc">
+          Интерфейсы с логикой: состояние, локальное хранилище, работа с API, игровые механики
+          и нестандартные визуальные решения.
+        </p>
+        <div class="spec">
+          <div class="spec-row"><span>Стек</span><b>JS · Canvas · API · localStorage</b></div>
+          <div class="spec-row"><span>Логика</span><b>Состояния · Циклы · Физика</b></div>
+          <div class="spec-row"><span>Адаптивность</span><b>Mobile + Tablet + Desktop</b></div>
+          <div class="spec-row"><span>Сроки</span><b>от 5 часов до 2 дней</b></div>
+          <div class="spec-row"><span>Цена</span><b class="accent">Индивидуально, от 500 ₽</b></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ДЕМО-ИГРА ==================== -->
+<section class="section" id="game">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-idx">03</span>
+      <h2>Демонстрация навыков</h2>
+      <span class="sec-line"></span>
+      <span class="sec-tag">CANVAS / JS</span>
+    </div>
+
+    <p class="lead">
+      Полноценная 2D-игра на HTML5 Canvas, встроенная прямо в страницу: волны врагов, прокачка
+      между волнами, физика частиц, счёт и таблица рекордов в <code>localStorage</code>.
+      Без библиотек и внешних движков — только чистый JavaScript.
+    </p>
+
+    <div class="game-shell" id="gameShell">
+      <div class="game-hud">
+        <div class="hud-block">
+          <span class="hud-lbl">HP</span>
+          <div class="hp-bar"><i id="hpFill"></i></div>
+          <span class="hud-val" id="hpText">—</span>
+        </div>
+        <div class="hud-block"><span class="hud-lbl">WAVE</span><span class="hud-val" id="waveText">0</span></div>
+        <div class="hud-block"><span class="hud-lbl">SCORE</span><span class="hud-val" id="scoreText">0</span></div>
+        <div class="hud-block"><span class="hud-lbl">BEST</span><span class="hud-val" id="bestText">0</span></div>
+        <div class="hud-actions">
+          <button class="gbtn" id="btnStart" type="button">Старт</button>
+          <button class="gbtn" id="btnPause" type="button">Пауза</button>
+          <button class="gbtn" id="btnRestart" type="button">Рестарт</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" aria-label="2D-игра на HTML5 Canvas"></canvas>
+        <div class="game-overlay" id="overlay"></div>
+      </div>
+
+      <div class="game-foot">
+        <span><b>WASD / ←↑↓→</b> — движение</span>
+        <span><b>Мышь</b> — прицел, ЛКМ — огонь</span>
+        <span><b>Space / Esc</b> — пауза</span>
+        <span><b>Сенсор:</b> левый стик — движение, правый — прицел и огонь</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-idx">04</span>
+      <h2>Частые вопросы</h2>
+      <span class="sec-line"></span>
+      <span class="sec-tag">FAQ</span>
+    </div>
+
+    <div class="tabs" id="faqTabs">
+      <button class="tab active" data-cat="pay" type="button">Оценка и оплата</button>
+      <button class="tab" data-cat="process" type="button">Процесс работы</button>
+      <button class="tab" data-cat="tech" type="button">Техническая часть</button>
+    </div>
+
+    <div id="faqList">
+
+      <!-- Оценка и оплата -->
+      <details class="faq-item" data-cat="pay" open>
+        <summary>Сколько стоит сайт?</summary>
+        <div class="faq-ans">
+          Ориентир — <b>от 500 ₽</b>. Финальная стоимость зависит от объёма: количество экранов,
+          сложность анимаций и интерактива, наличие игровых механик или интеграций. Точную цену
+          называю в Telegram после того, как изучу задачу и зафиксирую объём работ.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="pay">
+        <summary>Почему цена «от 500 ₽», а не фиксированная?</summary>
+        <div class="faq-ans">
+          Потому что задачи разные: правка одного блока и полноценное веб-приложение — это разный
+          объём работы. Указанная сумма — <b>ориентировочный минимум</b>, а не публичная оферта.
+          Итоговая стоимость всегда согласовывается индивидуально до начала работ.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="pay">
+        <summary>Как происходит оплата?</summary>
+        <div class="faq-ans">
+          Работаю по этапам. Сначала обсуждаем задачу и фиксируем объём, затем — предоплата за
+          первый этап, далее оплата по факту сдачи каждого этапа. Все расчёты производятся
+          <b>в рублях РФ</b> в соответствии с действующим законодательством РФ.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="pay">
+        <summary>Есть ли скрытые платежи?</summary>
+        <div class="faq-ans">
+          Нет. Все суммы фиксируются в переписке до старта работ. Если по ходу задачи объём
+          меняется — это отдельно обсуждается и согласуется до продолжения.
+        </div>
+      </details>
+
+      <!-- Процесс работы -->
+      <details class="faq-item" data-cat="process" hidden>
+        <summary>Как начать работу?</summary>
+        <div class="faq-ans">
+          Напишите в Telegram <b>@jasssonWILD</b> и опишите задачу: что нужно сделать, для кого,
+          есть ли примеры или референсы, желаемые сроки. Дальше я задам уточняющие вопросы,
+          предложу решение и назову стоимость.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="process" hidden>
+        <summary>Сколько времени занимает разработка?</summary>
+        <div class="faq-ans">
+          Ориентиры: <b>от 5 часов до 2 дней</b> в зависимости от объёма задачи. Точные сроки
+          фиксируются до старта работ и зависят от скорости обратной связи.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="process" hidden>
+        <summary>Сколько правок входит в работу?</summary>
+        <div class="faq-ans">
+          На каждом этапе — <b>два круга правок</b> в рамках согласованного объёма. Правки,
+          выходящие за рамки задачи, обсуждаются отдельно.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="process" hidden>
+        <summary>Как проходит приёмка работы?</summary>
+        <div class="faq-ans">
+          Показываю результат по ссылке, вы проверяете на своих устройствах. Если всё в порядке —
+          этап принимается и оплачивается. Замечания собираются одним списком и отрабатываются
+          в рамках правок.
+        </div>
+      </details>
+
+      <!-- Техническая часть -->
+      <details class="faq-item" data-cat="tech" hidden>
+        <summary>На чём вы делаете сайты?</summary>
+        <div class="faq-ans">
+          Чистый <b>HTML5 / CSS3 / JavaScript</b> — без тяжёлых CMS и конструкторов. Для сложных
+          задач подключаю <b>Canvas</b>, работу с API и <b>localStorage</b>. Такой подход даёт
+          быструю загрузку и полный контроль над кодом.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="tech" hidden>
+        <summary>Будет ли сайт адаптивным?</summary>
+        <div class="faq-ans">
+          Да, обязательно. Все проекты проверяются на <b>мобильных, планшетах и десктопе</b>.
+          Адаптивность — не опция, а часть базовой работы.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="tech" hidden>
+        <summary>Кому принадлежат исходники?</summary>
+        <div class="faq-ans">
+          После полной оплаты исходный код передаётся заказчику. Все файлы — ваши,
+          без каких-либо скрытых зависимостей от сторонних сервисов.
+        </div>
+      </details>
+
+      <details class="faq-item" data-cat="tech" hidden>
+        <summary>Как с вами связаться?</summary>
+        <div class="faq-ans">
+          Только через Telegram: <b>@jasssonWILD</b>. На сайте нет форм ввода данных —
+          вся коммуникация идёт по внешней ссылке в мессенджере.
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== FOOTER / LEGAL ==================== -->
+<footer class="site-footer" id="terms">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">json<span class="accent">CODE</span></span>
+        <p>Разработка сайтов, интерфейсов и веб-приложений под ключ. Чистый код, точный дизайн, живой интерактив.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <a href="#about">О проекте</a>
+        <a href="#stack">Стек и ТТХ</a>
+        <a href="#game">Демо-игра</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Юридическая информация</h4>
+        <button type="button" data-modal="modal-terms">Условия сотрудничества</button>
+        <button type="button" data-modal="modal-privacy">Политика конфиденциальности</button>
+        <a class="mono-link" href="https://t.me/jasssonWILD" target="_blank" rel="noopener noreferrer">Telegram: @jasssonWILD</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 jsonCODE. Все права защищены.</span>
+      <a href="https://t.me/jasssonWILD" target="_blank" rel="noopener noreferrer">Telegram: @jasssonWILD</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== MODAL: УСЛОВИЯ ==================== -->
+<div class="modal" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
+    <div class="modal-kicker">LEGAL // СТ. 437 ГК РФ</div>
+    <h3 id="termsTitle">Условия сотрудничества</h3>
+    <div class="modal-body">
+      <p><b>Информационная справка по ст. 437 Гражданского кодекса РФ.</b></p>
+      <ol>
+        <li>Вся информация, размещённая на сайте jsonCODE (включая описания услуг, форматов работ,
+            сроков и ориентировочных цен), носит <b>исключительно ознакомительный характер</b>
+            и не является публичной офертой в смысле ст. 437 ГК РФ.</li>
+        <li>Указанная стоимость «от 500 рублей» является <b>ориентировочной минимальной величиной</b>.
+            Итоговая стоимость услуг определяется индивидуально в переписке в Telegram после
+            изучения задачи заказчика и фиксации объёма работ.</li>
+        <li>На сайте отсутствуют корзина заказа, калькулятор стоимости, формы оформления заказа
+            и иные элементы, позволяющие совершить акцепт. Заключение договора происходит
+            в переписке в мессенджере Telegram.</li>
+        <li>Все расчёты производятся <b>в российских рублях (RUB)</b> в соответствии
+            с действующим законодательством Российской Федерации.</li>
+        <li>Сроки выполнения работ, объём правок и порядок оплаты согласовываются сторонами
+            до начала работ и фиксируются в переписке.</li>
+        <li>Информация на сайте может быть изменена без предварительного уведомления.</li>
+      </ol>
+      <p>По всем вопросам: Telegram <b>@jasssonWILD</b>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: КОНФИДЕНЦИАЛЬНОСТЬ ==================== -->
+<div class="modal" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
+    <div class="modal-kicker">LEGAL // 152-ФЗ</div>
+    <h3 id="privacyTitle">Политика конфиденциальности</h3>
+    <div class="modal-body">
+      <p><b>Политика в отношении обработки персональных данных (152-ФЗ).</b></p>
+      <ol>
+        <li>Сайт jsonCODE <b>не собирает, не хранит и не обрабатывает персональные данные</b>
+            пользователей на сервере. На сайте отсутствуют формы ввода имени, номера телефона,
+            адреса электронной почты и любых иных персональных данных.</li>
+        <li>Единственные данные, сохраняемые на устройстве пользователя, — <b>результаты мини-игры</b>
+            (количество очков и номер волны), которые записываются в локальное хранилище браузера
+            (<code>localStorage</code>). Эти данные не передаются на сервер, не доступны третьим лицам
+            и могут быть удалены пользователем в любой момент через очистку данных сайта в браузере.</li>
+        <li>Сайт не использует серверные cookie, системы веб-аналитики и сторонние трекеры.</li>
+        <li>При переходе по внешней ссылке в мессенджер Telegram обработка данных регулируется
+            <b>политикой конфиденциальности самого мессенджера Telegram</b> и не относится к настоящему сайту.</li>
+        <li>Используя сайт, вы соглашаетесь с настоящей политикой. Вопросы можно задать
+            в Telegram: <b>@jasssonWILD</b>.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   0. НАВИГАЦИЯ, МОДАЛКИ, FAQ
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* --- Бургер --- */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* --- Модальные окна --- */
+  function openModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModals() {
+    document.querySelectorAll('.modal.open').forEach(function (m) {
+      m.classList.remove('open');
+    });
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-modal]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openModal(btn.getAttribute('data-modal')); });
+  });
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) {
+      if (e.target === m || e.target.hasAttribute('data-close')) closeModals();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModals();
+  });
+
+  /* --- FAQ табы --- */
+  var tabs = document.querySelectorAll('#faqTabs .tab');
+  var items = document.querySelectorAll('#faqList .faq-item');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+      var cat = tab.getAttribute('data-cat');
+      items.forEach(function (it) {
+        var match = it.getAttribute('data-cat') === cat;
+        it.hidden = !match;
+        if (!match) it.open = false;
+      });
+    });
+  });
+})();
+
+
+/* ============================================================
+   1. ИГРА: ARENA // jsonCODE — Ч/Б версия
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- DOM ---------- */
+  var canvas = document.getElementById('gameCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+
+  var overlay = document.getElementById('overlay');
+  var hpFill = document.getElementById('hpFill');
+  var hpText = document.getElementById('hpText');
+  var waveText = document.getElementById('waveText');
+  var scoreText = document.getElementById('scoreText');
+  var bestText = document.getElementById('bestText');
+
+  var btnStart = document.getElementById('btnStart');
+  var btnPause = document.getElementById('btnPause');
+  var btnRestart = document.getElementById('btnRestart');
+  var heroPlay = document.getElementById('heroPlay');
+
+  /* ---------- Константы ---------- */
+  var STORE_KEY = 'jsoncode_arena_v2';
+  var TAU = Math.PI * 2;
+
+  /* ---------- Состояние ---------- */
+  var W = 800, H = 480;
+
+  var state = {
+    mode: 'idle',            // idle | running | paused | upgrade | over
+    wave: 0,
+    score: 0,
+    player: null,
+    bullets: [],
+    enemies: [],
+    particles: [],
+    keys: {},
+    mouse: { x: 0, y: 0, active: false, down: false },
+    spawnLeft: 0,
+    spawnTimer: 0,
+    spawnInterval: 0.7,
+    shake: 0,
+    time: 0,
+    lastTs: 0
+  };
+
+  /* ---------- Виртуальные стики (touch) ---------- */
+  function makeStick() {
+    return { id: null, active: false, bx: 0, by: 0, kx: 0, ky: 0, nx: 0, ny: 0 };
+  }
+  var stickMove = makeStick();
+  var stickAim = makeStick();
+  var STICK_RADIUS = 52;
+
+  /* ============================================================
+     ХЕЛПЕР: СЕГМЕНТ vs КРУГ (swept collision)
+     ============================================================ */
+  function segmentHitsCircle(x1, y1, x2, y2, cx, cy, r) {
+    var dx = x2 - x1, dy = y2 - y1;
+    var fx = x1 - cx, fy = y1 - cy;
+    var a = dx * dx + dy * dy;
+    if (a < 0.0001) return fx * fx + fy * fy <= r * r;
+    var bq = 2 * (fx * dx + fy * dy);
+    var c = fx * fx + fy * fy - r * r;
+    var disc = bq * bq - 4 * a * c;
+    if (disc < 0) return false;
+    var sq = Math.sqrt(disc);
+    var t1 = (-bq - sq) / (2 * a);
+    var t2 = (-bq + sq) / (2 * a);
+    return (t1 >= 0 && t1 <= 1) || (t2 >= 0 && t2 <= 1) || (t1 < 0 && t2 > 1);
+  }
+
+  /* ============================================================
+     LOCALSTORAGE
+     ============================================================ */
+  function getScores() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveScore(score, wave) {
+    var arr = getScores();
+    arr.push({ score: score, wave: wave, ts: Date.now() });
+    arr.sort(function (a, b) { return b.score - a.score; });
+    arr = arr.slice(0, 5);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e) {}
+    return arr;
+  }
+  function bestScore() {
+    var a = getScores();
+    return a.length ? (a[0].score || 0) : 0;
+  }
+
+  /* ============================================================
+     РАЗМЕР КАНВАСА
+     ============================================================ */
+  function resizeCanvas() {
+    var rect = canvas.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(240, Math.round(rect.width));
+    H = Math.max(220, Math.round(rect.height));
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (state.player) {
+      var pad = state.player.r + 4;
+      state.player.x = Math.max(pad, Math.min(W - pad, state.player.x));
+      state.player.y = Math.max(pad, Math.min(H - pad, state.player.y));
+    }
+  }
+
+  /* ============================================================
+     HUD
+     ============================================================ */
+  function updateHud() {
+    var p = state.player;
+    if (p) {
+      var pct = Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100));
+      hpFill.style.width = pct + '%';
+      hpFill.style.background = '#f0f0f0';
+      hpFill.classList.toggle('critical', pct > 0 && pct <= 25);
+      hpText.textContent = Math.max(0, Math.ceil(p.hp)) + '/' + p.maxHp;
+    } else {
+      hpFill.style.width = '0%';
+      hpFill.classList.remove('critical');
+      hpText.textContent = '—';
+    }
+    waveText.textContent = state.wave;
+    scoreText.textContent = state.score;
+    bestText.textContent = bestScore();
+  }
+
+  /* ============================================================
+     ЧАСТИЦЫ
+     ============================================================ */
+  function spawnParticles(x, y, count, color, speed) {
+    if (state.particles.length > 420) return;
+    for (var i = 0; i < count; i++) {
+      var a = Math.random() * TAU;
+      var s = speed * (0.25 + Math.random() * 0.9);
+      var life = 0.32 + Math.random() * 0.45;
+      state.particles.push({
+        x: x, y: y,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s,
+        life: life, max: life,
+        color: color,
+        r: 1 + Math.random() * 2.1
+      });
+    }
+  }
+
+  /* ============================================================
+     ИГРОК
+     ============================================================ */
+  function createPlayer() {
+    return {
+      x: W / 2, y: H / 2, r: 13,
+      hp: 100, maxHp: 100,
+      speed: 235,
+      damage: 12,
+      fireRate: 0.17,
+      cd: 0,
+      bulletSpeed: 640,
+      shots: 1,
+      aim: -Math.PI / 2,
+      flash: 0
+    };
+  }
+
+  function shoot() {
+    var p = state.player;
+    var n = p.shots;
+    var spread = 0.11;
+    /* Небольшой отступ от центра — пуля не появляется "за" врагом в упор */
+    var spawnOff = p.r * 0.55;
+
+    for (var i = 0; i < n; i++) {
+      var a = p.aim + (i - (n - 1) / 2) * spread;
+      state.bullets.push({
+        x: p.x + Math.cos(a) * spawnOff,
+        y: p.y + Math.sin(a) * spawnOff,
+        vx: Math.cos(a) * p.bulletSpeed,
+        vy: Math.sin(a) * p.bulletSpeed,
+        r: 3.6,
+        dmg: p.damage,
+        life: 1.7
+      });
+    }
+    spawnParticles(
+      p.x + Math.cos(p.aim) * (p.r + 6),
+      p.y + Math.sin(p.aim) * (p.r + 6),
+      3, '#e8e8e8', 90
+    );
+  }
+
+  function damagePlayer(dmg) {
+    var p = state.player;
+    if (!p || p.hp <= 0) return;
+    p.hp -= dmg;
+    p.flash = 0.16;
+    state.shake = Math.min(16, state.shake + 8);
+    spawnParticles(p.x, p.y, 9, '#b0b0b0', 170);
+    updateHud();
+    if (p.hp <= 0) {
+      p.hp = 0;
+      gameOver();
+    }
+  }
+
+  /* ============================================================
+     ВРАГИ (оттенки серого)
+     ============================================================ */
+  var ENEMY_TYPES = {
+    chaser: { color: '#b8b8b8', r: 13, hp: 20, speed: 72,  dmg: 9,  score: 10 },
+    fast:   { color: '#8a8a8a', r: 9,  hp: 13, speed: 138, dmg: 6,  score: 15 },
+    tank:   { color: '#606060', r: 21, hp: 62, speed: 48,  dmg: 16, score: 30 }
+  };
+
+  function pickType(wave) {
+    var pool = ['chaser', 'chaser', 'chaser'];
+    if (wave >= 2) pool.push('fast');
+    if (wave >= 3) pool.push('tank');
+    if (wave >= 5) { pool.push('fast', 'tank'); }
+    if (wave >= 8) { pool.push('fast', 'tank', 'tank'); }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function spawnEnemy() {
+    var wave = state.wave;
+    var type = pickType(wave);
+    var base = ENEMY_TYPES[type];
+    var hpScale = 1 + (wave - 1) * 0.36;
+    var spdScale = 1 + Math.min(0.85, (wave - 1) * 0.055);
+
+    var side = Math.floor(Math.random() * 4);
+    var m = 26;
+    var x, y;
+    if (side === 0) { x = Math.random() * W; y = -m; }
+    else if (side === 1) { x = W + m; y = Math.random() * H; }
+    else if (side === 2) { x = Math.random() * W; y = H + m; }
+    else { x = -m; y = Math.random() * H; }
+
+    var hp = Math.round(base.hp * hpScale);
+    state.enemies.push({
+      x: x, y: y,
+      r: base.r,
+      hp: hp, maxHp: hp,
+      speed: base.speed * spdScale,
+      dmg: base.dmg,
+      score: base.score,
+      color: base.color,
+      atkCd: 0,
+      flash: 0,
+      wob: Math.random() * TAU
+    });
+  }
+
+  function killEnemy(index) {
+    var e = state.enemies[index];
+    if (!e) return;
+    state.score += e.score;
+    spawnParticles(e.x, e.y, 14, e.color, 210);
+    state.enemies.splice(index, 1);
+    state.shake = Math.min(10, state.shake + 3);
+    updateHud();
+  }
+
+  /* ============================================================
+     ВОЛНЫ И УЛУЧШЕНИЯ
+     ============================================================ */
+  function nextWave() {
+    state.wave++;
+    state.spawnLeft = 4 + Math.floor(state.wave * 2);
+    state.spawnTimer = 0.45;
+    state.spawnInterval = Math.max(0.16, 0.72 - state.wave * 0.035);
+    updateHud();
+  }
+
+  var UPGRADES = [
+    { name: 'Урон +6',        desc: 'Урон каждой пули увеличивается', apply: function (p) { p.damage += 6; } },
+    { name: 'Темп +15%',      desc: 'Скорострельность выше',          apply: function (p) { p.fireRate = Math.max(0.055, p.fireRate * 0.85); } },
+    { name: 'Скорость +30',   desc: 'Быстрее перемещение',            apply: function (p) { p.speed += 30; } },
+    { name: 'Корпус +25 HP',  desc: 'Максимум HP и лечение',          apply: function (p) { p.maxHp += 25; p.hp = Math.min(p.maxHp, p.hp + 25); } },
+    { name: 'Ремонт +50 HP',  desc: 'Мгновенное восстановление',      apply: function (p) { p.hp = Math.min(p.maxHp, p.hp + 50); } },
+    { name: '+1 снаряд',      desc: 'Дополнительная пуля в залпе',    apply: function (p) { p.shots += 1; p.fireRate *= 1.06; } },
+    { name: 'Импульс +150',   desc: 'Скорость полёта пуль',           apply: function (p) { p.bulletSpeed += 150; } }
+  ];
+
+  function pickUpgrades(n) {
+    var copy = UPGRADES.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
+    }
+    return copy.slice(0, n);
+  }
+
+  /* ============================================================
+     ЭКРАНЫ / ОВЕРЛЕИ
+     ============================================================ */
+  function hideOverlay() {
+    overlay.classList.remove('show');
+    overlay.innerHTML = '';
+  }
+
+  function showIdleOverlay() {
+    overlay.innerHTML =
+      '<div class="ov-panel">' +
+        '<div class="ov-kicker">ARENA // DEMO BUILD</div>' +
+        '<h3>Тактический выживач</h3>' +
+        '<p class="ov-text">' +
+          'Двигайся, стреляй, выживай. После каждой волны — выбор улучшения.<br>' +
+          '<b>WASD / стрелки</b> — движение · <b>Мышь + ЛКМ</b> — прицел и огонь.<br>' +
+          'На телефоне: <b>левый стик</b> — движение, <b>правый</b> — прицел и стрельба.' +
+        '</p>' +
+        '<button class="btn btn-primary" id="ovStart" type="button">Начать игру</button>' +
+      '</div>';
+    overlay.classList.add('show');
+    var b = document.getElementById('ovStart');
+    if (b) b.addEventListener('click', startGame);
+  }
+
+  function showPauseOverlay() {
+    overlay.innerHTML =
+      '<div class="ov-panel">' +
+        '<div class="ov-kicker">SYSTEM // PAUSED</div>' +
+        '<h3>Пауза</h3>' +
+        '<p class="ov-text">Волна <b>' + state.wave + '</b> · Очки: <b>' + state.score + '</b></p>' +
+        '<button class="btn btn-primary" id="ovResume" type="button">Продолжить</button>' +
+      '</div>';
+    overlay.classList.add('show');
+    var b = document.getElementById('ovResume');
+    if (b) b.addEventListener('click', resumeGame);
+  }
+
+  function showUpgradeOverlay() {
+    var picks = pickUpgrades(3);
+    overlay.innerHTML =
+      '<div class="ov-panel">' +
+        '<div class="ov-kicker">WAVE ' + state.wave + ' // CLEARED</div>' +
+        '<h3>Выбери улучшение</h3>' +
+        '<div class="up-grid">' +
+          picks.map(function (u, i) {
+            return '<button class="up-card" type="button" data-i="' + i + '">' +
+                     '<span class="up-name">' + u.name + '</span>' +
+                     '<span class="up-desc">' + u.desc + '</span>' +
+                   '</button>';
+          }).join('') +
+        '</div>' +
+        '<p class="ov-text">Очки: <b>' + state.score + '</b></p>' +
+      '</div>';
+    overlay.classList.add('show');
+
+    overlay.querySelectorAll('.up-card').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var u = picks[parseInt(btn.getAttribute('data-i'), 10)];
+        if (u && state.player) u.apply(state.player);
+        hideOverlay();
+        state.mode = 'running';
+        nextWave();
+        updateHud();
+      });
+    });
+  }
+
+  function gameOver() {
+    state.mode = 'over';
+    state.mouse.down = false;
+    var top = saveScore(state.score, state.wave);
+    var best = top.length ? top[0].score : 0;
+
+    var rows = top.map(function (r, i) {
+      return '<div class="ov-row">' +
+               '<span>' + String(i + 1).padStart(2, '0') + '</span>' +
+               '<span>WAVE ' + r.wave + '</span>' +
+               '<b>' + r.score + '</b>' +
+             '</div>';
+    }).join('');
+
+    overlay.innerHTML =
+      '<div class="ov-panel">' +
+        '<div class="ov-kicker danger">SIGNAL LOST</div>' +
+        '<h3>Уничтожен</h3>' +
+        '<div class="ov-stats">' +
+          '<div><span>ОЧКИ</span><b>' + state.score + '</b></div>' +
+          '<div><span>ВОЛНА</span><b>' + state.wave + '</b></div>' +
+          '<div><span>РЕКОРД</span><b>' + best + '</b></div>' +
+        '</div>' +
+        '<div class="ov-board">' +
+          '<div class="ov-board-title">// ТАБЛИЦА РЕКОРДОВ — localStorage</div>' +
+          (rows || '<div class="ov-row empty">Пока пусто</div>') +
+        '</div>' +
+        '<button class="btn btn-primary" id="ovRestart" type="button">Рестарт</button>' +
+      '</div>';
+    overlay.classList.add('show');
+
+    var rb = document.getElementById('ovRestart');
+    if (rb) rb.addEventListener('click', startGame);
+
+    updateHud();
+  }
+
+  /* ============================================================
+     УПРАВЛЕНИЕ ЖИЗНЕННЫМ ЦИКЛОМ
+     ============================================================ */
+  function startGame() {
+    resizeCanvas();
+    state.player = createPlayer();
+    state.bullets.length = 0;
+    state.enemies.length = 0;
+    state.particles.length = 0;
+    state.wave = 0;
+    state.score = 0;
+    state.shake = 0;
+    state.spawnLeft = 0;
+    state.spawnTimer = 0;
+    state.mouse.down = false;
+    resetStick(stickMove);
+    resetStick(stickAim);
+    hideOverlay();
+    state.mode = 'running';
+    nextWave();
+    updateHud();
+    if (btnPause) btnPause.textContent = 'Пауза';
+  }
+
+  function pauseGame() {
+    if (state.mode !== 'running') return;
+    state.mode = 'paused';
+    state.mouse.down = false;
+    resetStick(stickMove);
+    resetStick(stickAim);
+    if (btnPause) btnPause.textContent = 'Продолжить';
+    showPauseOverlay();
+  }
+
+  function resumeGame() {
+    if (state.mode !== 'paused') return;
+    state.mode = 'running';
+    hideOverlay();
+    if (btnPause) btnPause.textContent = 'Пауза';
+  }
+
+  /* ============================================================
+     ВВОД: КЛАВИАТУРА
+     ============================================================ */
+  var MOVE_KEYS = ['w', 'a', 's', 'd', 'ц', 'ф', 'ы', 'в', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+
+    if (k === ' ' || k.indexOf('arrow') === 0) {
+      if (state.mode === 'running' || state.mode === 'paused' || state.mode === 'upgrade') {
+        e.preventDefault();
+      }
+    }
+
+    if (k === ' ') {
+      if (state.mode === 'running') { pauseGame(); return; }
+      if (state.mode === 'paused') { resumeGame(); return; }
+    }
+    if (k === 'escape') {
+      if (state.mode === 'running') { pauseGame(); return; }
+      if (state.mode === 'paused') { resumeGame(); return; }
+    }
+
+    if (MOVE_KEYS.indexOf(k) !== -1) state.keys[k] = true;
+  });
+
+  document.addEventListener('keyup', function (e) {
+    var k = e.key.toLowerCase();
+    if (MOVE_KEYS.indexOf(k) !== -1) state.keys[k] = false;
+  });
+
+  window.addEventListener('blur', function () {
+    state.keys = {};
+    state.mouse.down = false;
+    resetStick(stickMove);
+    resetStick(stickAim);
+  });
+
+  /* ============================================================
+     ВВОД: УКАЗАТЕЛЬ / ТАЧ
+     ============================================================ */
+  function resetStick(s) {
+    s.id = null; s.active = false;
+    s.nx = 0; s.ny = 0;
+    s.kx = s.bx; s.ky = s.by;
+  }
+
+  function canvasPos(e) {
+    var r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function updateStickFromPoint(s, x, y) {
+    var dx = x - s.bx;
+    var dy = y - s.by;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 0.001) { s.nx = 0; s.ny = 0; s.kx = s.bx; s.ky = s.by; return; }
+    var cl = Math.min(dist, STICK_RADIUS);
+    s.kx = s.bx + (dx / dist) * cl;
+    s.ky = s.by + (dy / dist) * cl;
+    s.nx = (dx / dist) * (cl / STICK_RADIUS);
+    s.ny = (dy / dist) * (cl / STICK_RADIUS);
+  }
+
+  canvas.addEventListener('pointerdown', function (e) {
+    if (state.mode !== 'running') return;
+
+    if (e.pointerType === 'mouse') {
+      var mp = canvasPos(e);
+      state.mouse.x = mp.x;
+      state.mouse.y = mp.y;
+      state.mouse.active = true;
+      if (e.button === 0) {
+        state.mouse.down = true;
+        e.preventDefault();
+      }
+      return;
+    }
+
+    var p = canvasPos(e);
+    var stick = (p.x < W / 2) ? stickMove : stickAim;
+    if (stick.id !== null) return;
+
+    stick.id = e.pointerId;
+    stick.active = true;
+    stick.bx = p.x; stick.by = p.y;
+    stick.kx = p.x; stick.ky = p.y;
+    stick.nx = 0; stick.ny = 0;
+
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener('pointermove', function (e) {
+    var p = canvasPos(e);
+
+    if (e.pointerType === 'mouse') {
+      state.mouse.x = p.x;
+      state.mouse.y = p.y;
+      state.mouse.active = true;
+      return;
+    }
+
+    if (stickMove.id === e.pointerId) {
+      updateStickFromPoint(stickMove, p.x, p.y);
+    } else if (stickAim.id === e.pointerId) {
+      updateStickFromPoint(stickAim, p.x, p.y);
+    }
+    e.preventDefault();
+  }, { passive: false });
+
+  function onPointerEnd(e) {
+    if (e.pointerType === 'mouse') {
+      if (e.button === 0 || e.type === 'pointercancel') state.mouse.down = false;
+      return;
+    }
+    if (stickMove.id === e.pointerId) resetStick(stickMove);
+    if (stickAim.id === e.pointerId) resetStick(stickAim);
+  }
+
+  canvas.addEventListener('pointerup', onPointerEnd);
+  canvas.addEventListener('pointercancel', onPointerEnd);
+  canvas.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'mouse') state.mouse.active = false;
+  });
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('pointerup', function (e) {
+    if (e.pointerType === 'mouse') state.mouse.down = false;
+  });
+
+  /* ============================================================
+     КНОПКИ HUD
+     ============================================================ */
+  if (btnStart) {
+    btnStart.addEventListener('click', function () {
+      if (state.mode === 'paused') { resumeGame(); return; }
+      if (state.mode === 'running') { pauseGame(); return; }
+      startGame();
+    });
+  }
+  if (btnPause) {
+    btnPause.addEventListener('click', function () {
+      if (state.mode === 'running') pauseGame();
+      else if (state.mode === 'paused') resumeGame();
+    });
+  }
+  if (btnRestart) {
+    btnRestart.addEventListener('click', function () { startGame(); });
+  }
+  if (heroPlay) {
+    heroPlay.addEventListener('click', function () {
+      if (state.mode === 'idle' || state.mode === 'over') {
+        setTimeout(startGame, 320);
+      }
+    });
+  }
+
+  /* ============================================================
+     ОБНОВЛЕНИЕ ЛОГИКИ
+     ============================================================ */
+  function update(dt) {
+    var p = state.player;
+    if (!p) return;
+    state.time += dt;
+
+    if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 55);
+    if (p.flash > 0) p.flash -= dt;
+
+    /* --- движение --- */
+    var mx = 0, my = 0;
+    var k = state.keys;
+    if (k['w'] || k['ц'] || k['arrowup']) my -= 1;
+    if (k['s'] || k['ы'] || k['arrowdown']) my += 1;
+    if (k['a'] || k['ф'] || k['arrowleft']) mx -= 1;
+    if (k['d'] || k['в'] || k['arrowright']) mx += 1;
+
+    if (stickMove.active) { mx += stickMove.nx; my += stickMove.ny; }
+
+    var len = Math.sqrt(mx * mx + my * my);
+    if (len > 1) { mx /= len; my /= len; }
+
+    p.x += mx * p.speed * dt;
+    p.y += my * p.speed * dt;
+
+    var pad = p.r + 3;
+    p.x = Math.max(pad, Math.min(W - pad, p.x));
+    p.y = Math.max(pad, Math.min(H - pad, p.y));
+
+    /* --- прицел --- */
+    var aimSet = false;
+    if (stickAim.active) {
+      var am = Math.sqrt(stickAim.nx * stickAim.nx + stickAim.ny * stickAim.ny);
+      if (am > 0.18) {
+        p.aim = Math.atan2(stickAim.ny, stickAim.nx);
+        aimSet = true;
+      }
+    }
+    if (!aimSet && state.mouse.active) {
+      var adx = state.mouse.x - p.x;
+      var ady = state.mouse.y - p.y;
+      if (Math.abs(adx) + Math.abs(ady) > 2) p.aim = Math.atan2(ady, adx);
+    }
+
+    /* --- стрельба --- */
+    p.cd -= dt;
+    var aimMag = Math.sqrt(stickAim.nx * stickAim.nx + stickAim.ny * stickAim.ny);
+    var firing = state.mouse.down || (stickAim.active && aimMag > 0.25);
+    if (firing && p.cd <= 0) {
+      shoot();
+      p.cd = p.fireRate;
+    }
+
+    /* --- пули (swept collision) --- */
+    for (var i = state.bullets.length - 1; i >= 0; i--) {
+      var b = state.bullets[i];
+      var prevX = b.x, prevY = b.y;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.life -= dt;
+
+      if (b.life <= 0 || b.x < -60 || b.x > W + 60 || b.y < -60 || b.y > H + 60) {
+        state.bullets.splice(i, 1);
+        continue;
+      }
+
+      var hit = false;
+      for (var j = state.enemies.length - 1; j >= 0; j--) {
+        var e = state.enemies[j];
+        if (segmentHitsCircle(prevX, prevY, b.x, b.y, e.x, e.y, e.r + b.r)) {
+          e.hp -= b.dmg;
+          e.flash = 0.12;
+          spawnParticles(b.x, b.y, 4, '#e8e8e8', 130);
+          hit = true;
+          if (e.hp <= 0) killEnemy(j);
+          break;
+        }
+      }
+      if (hit) state.bullets.splice(i, 1);
+    }
+
+    /* --- враги --- */
+    for (var m = state.enemies.length - 1; m >= 0; m--) {
+      var en = state.enemies[m];
+      if (en.flash > 0) en.flash -= dt;
+      if (en.atkCd > 0) en.atkCd -= dt;
+
+      var ddx = p.x - en.x;
+      var ddy = p.y - en.y;
+      var d = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+      ddx /= d; ddy /= d;
+
+      en.wob += dt * 4;
+      var wobble = (en.color === '#8a8a8a') ? Math.sin(en.wob) * 0.35 : 0;
+
+      var vx = ddx - ddy * wobble;
+      var vy = ddy + ddx * wobble;
+      var vl = Math.sqrt(vx * vx + vy * vy) || 1;
+
+      en.x += (vx / vl) * en.speed * dt;
+      en.y += (vy / vl) * en.speed * dt;
+
+      if (d < en.r + p.r) {
+        if (en.atkCd <= 0) {
+          damagePlayer(en.dmg);
+          en.atkCd = 0.85;
+          en.x -= ddx * 18;
+          en.y -= ddy * 18;
+          if (state.mode !== 'running') return;
+        }
+      }
+    }
+
+    /* --- расталкивание врагов --- */
+    for (var a1 = 0; a1 < state.enemies.length; a1++) {
+      var ea = state.enemies[a1];
+      for (var a2 = a1 + 1; a2 < state.enemies.length; a2++) {
+        var eb = state.enemies[a2];
+        var sx = eb.x - ea.x;
+        var sy = eb.y - ea.y;
+        var d2 = sx * sx + sy * sy;
+        var minD = ea.r + eb.r;
+        if (d2 < minD * minD && d2 > 0.0001) {
+          var dd = Math.sqrt(d2);
+          var push = (minD - dd) * 0.5;
+          sx /= dd; sy /= dd;
+          ea.x -= sx * push; ea.y -= sy * push;
+          eb.x += sx * push; eb.y += sy * push;
+        }
+      }
+    }
+
+    /* --- принудительная минимальная дистанция до игрока ---
+       чтобы враги не «залезали» внутрь и пули всегда их доставали */
+    for (var n = 0; n < state.enemies.length; n++) {
+      var en2 = state.enemies[n];
+      var minPlayerDist = p.r + en2.r - 7;
+      var pdx = en2.x - p.x;
+      var pdy = en2.y - p.y;
+      var pd = Math.sqrt(pdx * pdx + pdy * pdy);
+      if (pd < minPlayerDist && pd > 0.0001) {
+        en2.x = p.x + (pdx / pd) * minPlayerDist;
+        en2.y = p.y + (pdy / pd) * minPlayerDist;
+      }
+    }
+
+    /* --- частицы --- */
+    for (var pi = state.particles.length - 1; pi >= 0; pi--) {
+      var pt = state.particles[pi];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vx *= 0.94;
+      pt.vy *= 0.94;
+      pt.life -= dt;
+      if (pt.life <= 0) state.particles.splice(pi, 1);
+    }
+
+    /* --- спавн --- */
+    if (state.spawnLeft > 0) {
+      state.spawnTimer -= dt;
+      if (state.spawnTimer <= 0) {
+        spawnEnemy();
+        state.spawnLeft--;
+        state.spawnTimer = state.spawnInterval;
+      }
+    }
+
+    /* --- конец волны --- */
+    if (state.spawnLeft <= 0 && state.enemies.length === 0 && state.mode === 'running') {
+      state.mode = 'upgrade';
+      resetStick(stickMove);
+      resetStick(stickAim);
+      state.mouse.down = false;
+      showUpgradeOverlay();
+      updateHud();
+      return;
+    }
+
+    updateHud();
+  }
+
+  /* ============================================================
+     РЕНДЕР
+     ============================================================ */
+  function drawGrid() {
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    var step = 52;
+    for (var x = step; x < W; x += step) {
+      ctx.moveTo(Math.round(x) + 0.5, 0);
+      ctx.lineTo(Math.round(x) + 0.5, H);
+    }
+    for (var y = step; y < H; y += step) {
+      ctx.moveTo(0, Math.round(y) + 0.5);
+      ctx.lineTo(W, Math.round(y) + 0.5);
+    }
+    ctx.stroke();
+  }
+
+  function drawPlayer(p) {
+    ctx.save();
+    ctx.shadowColor = p.flash > 0 ? '#ffffff' : '#e8e8e8';
+    ctx.shadowBlur = 22;
+    ctx.fillStyle = p.flash > 0 ? '#ffffff' : '#f5f5f5';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+
+    /* ствол */
+    ctx.strokeStyle = '#d8d8d8';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + Math.cos(p.aim) * (p.r + 11), p.y + Math.sin(p.aim) * (p.r + 11));
+    ctx.stroke();
+
+    /* ядро */
+    ctx.fillStyle = '#0a0a0a';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * 0.46, 0, TAU);
+    ctx.fill();
+
+    /* индикатор HP */
+    var pct = p.hp / p.maxHp;
+    if (pct < 0.999) {
+      ctx.strokeStyle = pct > 0.5 ? '#f0f0f0' : (pct > 0.25 ? '#c0c0c0' : '#a0a0a0');
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r + 6, -Math.PI / 2, -Math.PI / 2 + TAU * pct);
+      ctx.stroke();
+    }
+  }
+
+  function drawEnemies() {
+    for (var i = 0; i < state.enemies.length; i++) {
+      var e = state.enemies[i];
+
+      ctx.globalAlpha = 0.14;
+      ctx.fillStyle = e.color;
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.r * 1.85, 0, TAU);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = e.flash > 0 ? '#ffffff' : e.color;
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.r, 0, TAU);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(10,10,10,0.55)';
+      ctx.beginPath();
+      ctx.arc(e.x, e.y, e.r * 0.44, 0, TAU);
+      ctx.fill();
+
+      if (e.hp < e.maxHp) {
+        var bw = e.r * 2.2;
+        var bh = 3;
+        var bx = e.x - bw / 2;
+        var by = e.y - e.r - 10;
+        ctx.fillStyle = 'rgba(0,0,0,0.65)';
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.fillStyle = e.color;
+        ctx.fillRect(bx, by, bw * Math.max(0, e.hp / e.maxHp), bh);
+      }
+    }
+  }
+
+  function drawBullets() {
+    ctx.globalAlpha = 0.2;
+    ctx.fillStyle = '#f0f0f0';
+    for (var i = 0; i < state.bullets.length; i++) {
+      var b = state.bullets[i];
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r * 2.4, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = '#ffffff';
+    for (var j = 0; j < state.bullets.length; j++) {
+      var c = state.bullets[j];
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  function drawParticles() {
+    for (var i = 0; i < state.particles.length; i++) {
+      var pt = state.particles[i];
+      ctx.globalAlpha = Math.max(0, pt.life / pt.max);
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(pt.x - pt.r, pt.y - pt.r, pt.r * 2, pt.r * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawCrosshair() {
+    if (!state.mouse.active || state.mode !== 'running') return;
+    var x = state.mouse.x, y = state.mouse.y;
+    ctx.strokeStyle = 'rgba(240,240,240,0.8)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x - 9, y); ctx.lineTo(x - 3, y);
+    ctx.moveTo(x + 3, y); ctx.lineTo(x + 9, y);
+    ctx.moveTo(x, y - 9); ctx.lineTo(x, y - 3);
+    ctx.moveTo(x, y + 3); ctx.lineTo(x, y + 9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, 1.6, 0, TAU);
+    ctx.fillStyle = 'rgba(240,240,240,0.95)';
+    ctx.fill();
+  }
+
+  function drawStick(s, color) {
+    if (!s.active) return;
+    ctx.save();
+    ctx.globalAlpha = 0.35;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(s.bx, s.by, STICK_RADIUS, 0, TAU);
+    ctx.stroke();
+
+    ctx.globalAlpha = 0.85;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(s.kx, s.ky, 20, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawLowHpVignette(p) {
+    if (!p) return;
+    var pct = p.hp / p.maxHp;
+    if (pct > 0.35) return;
+    var intensity = (0.35 - pct) / 0.35;
+    var pulse = 0.6 + 0.4 * Math.sin(state.time * 9);
+    var grad = ctx.createRadialGradient(
+      W / 2, H / 2, Math.min(W, H) * 0.28,
+      W / 2, H / 2, Math.max(W, H) * 0.72
+    );
+    grad.addColorStop(0, 'rgba(255,255,255,0)');
+    grad.addColorStop(1, 'rgba(255,255,255,' + (0.14 * intensity * pulse).toFixed(3) + ')');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ctx.fillStyle = '#090909';
+    ctx.fillRect(0, 0, W, H);
+
+    drawGrid();
+
+    ctx.save();
+    if (state.shake > 0.4) {
+      ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
+    }
+
+    drawParticles();
+    drawBullets();
+    drawEnemies();
+    if (state.player) drawPlayer(state.player);
+
+    ctx.restore();
+
+    drawLowHpVignette(state.player);
+    drawCrosshair();
+    drawStick(stickMove, '#b8b8b8');
+    drawStick(stickAim, '#f0f0f0');
+
+    ctx.strokeStyle = 'rgba(40,40,40,1)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, W - 2, H - 2);
+  }
+
+  /* ============================================================
+     ЦИКЛ
+     ============================================================ */
+  function loop(ts) {
+    requestAnimationFrame(loop);
+
+    if (!state.lastTs) state.lastTs = ts;
+    var dt = (ts - state.lastTs) / 1000;
+    state.lastTs = ts;
+    if (!isFinite(dt) || dt <= 0) dt = 0.016;
+    if (dt > 0.05) dt = 0.05;
+
+    if (state.mode === 'running') {
+      update(dt);
+    }
+    render();
+  }
+
+  /* ============================================================
+     ИНИЦИАЛИЗАЦИЯ
+     ============================================================ */
+  resizeCanvas();
+  updateHud();
+  showIdleOverlay();
+  requestAnimationFrame(loop);
+
+  var resizeTimer = null;
+  function handleResize() {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      resizeCanvas();
+      render();
+    }, 120);
+  }
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('orientationchange', handleResize);
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && state.mode === 'running') pauseGame();
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting && state.mode === 'running') pauseGame();
+      });
+    }, { threshold: 0.05 });
+    var shell = document.getElementById('gameShell');
+    if (shell) io.observe(shell);
+  }
+})();
+</script>
+</body>
+</html>
