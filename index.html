@@ -10,9 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   TOKENS — ЧЁРНО-БЕЛАЯ ПАЛИТРА
-   ============================================================ */
 :root{
   --bg:#0a0a0a;
   --panel:#131313;
@@ -21,8 +18,8 @@
   --line-strong:#424242;
   --text:#f0f0f0;
   --muted:#909090;
-  --accent:#ffffff;      /* чистый белый — акценты, кнопки */
-  --accent-2:#d0d0d0;    /* светло-серый — вторичные акценты */
+  --accent:#ffffff;
+  --accent-2:#d0d0d0;
   --danger:#c8c8c8;
   --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -49,9 +46,6 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 ::selection{background:rgba(255,255,255,.2);color:#fff}
 
-/* ============================================================
-   LAYOUT
-   ============================================================ */
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
 .section{padding:88px 0;border-bottom:1px solid var(--line)}
 .section:last-of-type{border-bottom:none}
@@ -70,9 +64,6 @@ code{
   background:#1a1a1a;padding:2px 6px;border-radius:3px;border:1px solid #2a2a2a;
 }
 
-/* ============================================================
-   HEADER
-   ============================================================ */
 .site-header{
   position:sticky;top:0;z-index:60;
   background:rgba(10,10,10,.82);
@@ -114,9 +105,6 @@ code{
 .burger.open i:nth-child(2){opacity:0}
 .burger.open i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 
-/* ============================================================
-   BUTTONS — разные оттенки
-   ============================================================ */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
@@ -145,9 +133,6 @@ code{
 }
 .btn-sm{padding:10px 16px;font-size:11.5px}
 
-/* ============================================================
-   HERO
-   ============================================================ */
 .hero{position:relative;overflow:hidden;padding:104px 0 84px;border-bottom:1px solid var(--line)}
 .hero::before{
   content:'';position:absolute;top:-46%;left:50%;transform:translateX(-50%);
@@ -184,18 +169,12 @@ code{
 .hero-meta b{color:var(--text);font-weight:500}
 .hero-meta .sep{color:var(--line-strong)}
 
-/* ============================================================
-   TILES
-   ============================================================ */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .tile{background:var(--panel);padding:26px 22px;transition:background .2s}
 .tile:hover{background:var(--panel-2)}
 .tile b{display:block;font-family:var(--mono);font-size:clamp(1.4rem,3vw,1.9rem);color:var(--text);letter-spacing:-.03em;margin-bottom:6px}
 .tile span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
 
-/* ============================================================
-   CARDS
-   ============================================================ */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{
   position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
@@ -227,9 +206,6 @@ code{
 .spec-row b{color:var(--text);font-weight:500;text-align:right;letter-spacing:.01em}
 .spec-row b.accent{color:#ffffff;font-weight:700}
 
-/* ============================================================
-   GAME
-   ============================================================ */
 .game-shell{
   background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
   box-shadow:0 40px 80px -60px #000;
@@ -301,9 +277,6 @@ code{
 }
 .game-foot b{color:var(--text);font-weight:500}
 
-/* ============================================================
-   FAQ
-   ============================================================ */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
 .tab{
   font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;
@@ -333,9 +306,6 @@ code{
 .faq-ans{padding:0 20px 20px;color:var(--muted);font-size:14px;line-height:1.72;max-width:900px}
 .faq-ans b{color:var(--text);font-weight:600}
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
 .site-footer{border-top:1px solid var(--line);background:#0a0a0a;padding:60px 0 30px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:44px}
 .footer-brand .brand-mark{font-size:1.2rem;display:block;margin-bottom:12px}
@@ -358,9 +328,6 @@ code{
 .footer-bottom a{color:#e0e0e0;transition:opacity .16s}
 .footer-bottom a:hover{opacity:.7}
 
-/* ============================================================
-   MODALS
-   ============================================================ */
 .modal{
   position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
   padding:22px;background:rgba(4,4,4,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
@@ -390,9 +357,6 @@ code{
 .modal-body li{color:var(--muted);font-size:13.5px;line-height:1.75;margin-bottom:9px}
 .modal-body li b{color:var(--text);font-weight:600}
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
 @media (max-width:1040px){
   .cards{grid-template-columns:1fr;gap:16px}
   .tiles{grid-template-columns:repeat(2,1fr)}
@@ -438,7 +402,6 @@ code{
 </head>
 <body>
 
-<!-- ==================== HEADER ==================== -->
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="jsonCODE — на главную">
@@ -454,7 +417,7 @@ code{
       <a href="#terms">Условия</a>
     </nav>
 
-    <a class="btn btn-primary btn-sm header-cta" href="https://t.me/jasssonWILD" target="_blank" rel="noopener noreferrer">Связаться в Telegram</a>
+    <a class="btn btn-primary btn-sm header-cta" href="https://t.me/jsonVSC" target="_blank" rel="noopener noreferrer">Связаться в Telegram</a>
 
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" type="button">
       <i></i><i></i><i></i>
@@ -463,7 +426,6 @@ code{
 </header>
 
 <main>
-<!-- ==================== HERO ==================== -->
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-kicker"><span class="dot"></span> SYSTEM ONLINE · BUILD 2026.01</div>
@@ -478,7 +440,7 @@ code{
     </p>
 
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://t.me/jasssonWILD" target="_blank" rel="noopener noreferrer">Обсудить проект в Telegram</a>
+      <a class="btn btn-primary" href="https://t.me/jsonVSC" target="_blank" rel="noopener noreferrer">Обсудить проект в Telegram</a>
       <a class="btn" href="#game" id="heroPlay">Запустить 2D-игру</a>
     </div>
 
@@ -492,7 +454,6 @@ code{
   </div>
 </section>
 
-<!-- ==================== О ПРОЕКТЕ ==================== -->
 <section class="section" id="about">
   <div class="wrap">
     <div class="sec-head">
@@ -518,7 +479,6 @@ code{
   </div>
 </section>
 
-<!-- ==================== СТЕК И ТТХ ==================== -->
 <section class="section" id="stack">
   <div class="wrap">
     <div class="sec-head">
@@ -597,7 +557,6 @@ code{
   </div>
 </section>
 
-<!-- ==================== ДЕМО-ИГРА ==================== -->
 <section class="section" id="game">
   <div class="wrap">
     <div class="sec-head">
@@ -645,7 +604,6 @@ code{
   </div>
 </section>
 
-<!-- ==================== FAQ ==================== -->
 <section class="section" id="faq">
   <div class="wrap">
     <div class="sec-head">
@@ -663,7 +621,6 @@ code{
 
     <div id="faqList">
 
-      <!-- Оценка и оплата -->
       <details class="faq-item" data-cat="pay" open>
         <summary>Сколько стоит сайт?</summary>
         <div class="faq-ans">
@@ -699,11 +656,10 @@ code{
         </div>
       </details>
 
-      <!-- Процесс работы -->
       <details class="faq-item" data-cat="process" hidden>
         <summary>Как начать работу?</summary>
         <div class="faq-ans">
-          Напишите в Telegram <b>@jasssonWILD</b> и опишите задачу: что нужно сделать, для кого,
+          Напишите в Telegram <b>@jsonVSC</b> и опишите задачу: что нужно сделать, для кого,
           есть ли примеры или референсы, желаемые сроки. Дальше я задам уточняющие вопросы,
           предложу решение и назову стоимость.
         </div>
@@ -734,7 +690,6 @@ code{
         </div>
       </details>
 
-      <!-- Техническая часть -->
       <details class="faq-item" data-cat="tech" hidden>
         <summary>На чём вы делаете сайты?</summary>
         <div class="faq-ans">
@@ -763,7 +718,7 @@ code{
       <details class="faq-item" data-cat="tech" hidden>
         <summary>Как с вами связаться?</summary>
         <div class="faq-ans">
-          Только через Telegram: <b>@jasssonWILD</b>. На сайте нет форм ввода данных —
+          Только через Telegram: <b>@jsonVSC</b>. На сайте нет форм ввода данных —
           вся коммуникация идёт по внешней ссылке в мессенджере.
         </div>
       </details>
@@ -773,7 +728,6 @@ code{
 </section>
 </main>
 
-<!-- ==================== FOOTER / LEGAL ==================== -->
 <footer class="site-footer" id="terms">
   <div class="wrap">
     <div class="footer-grid">
@@ -794,18 +748,17 @@ code{
         <h4>Юридическая информация</h4>
         <button type="button" data-modal="modal-terms">Условия сотрудничества</button>
         <button type="button" data-modal="modal-privacy">Политика конфиденциальности</button>
-        <a class="mono-link" href="https://t.me/jasssonWILD" target="_blank" rel="noopener noreferrer">Telegram: @jasssonWILD</a>
+        <a class="mono-link" href="https://t.me/jsonVSC" target="_blank" rel="noopener noreferrer">Telegram: @jsonVSC</a>
       </div>
     </div>
 
     <div class="footer-bottom">
       <span>© 2026 jsonCODE. Все права защищены.</span>
-      <a href="https://t.me/jasssonWILD" target="_blank" rel="noopener noreferrer">Telegram: @jasssonWILD</a>
+      <a href="https://t.me/jsonVSC" target="_blank" rel="noopener noreferrer">Telegram: @jsonVSC</a>
     </div>
   </div>
 </footer>
 
-<!-- ==================== MODAL: УСЛОВИЯ ==================== -->
 <div class="modal" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
   <div class="modal-box">
     <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
@@ -829,12 +782,11 @@ code{
             до начала работ и фиксируются в переписке.</li>
         <li>Информация на сайте может быть изменена без предварительного уведомления.</li>
       </ol>
-      <p>По всем вопросам: Telegram <b>@jasssonWILD</b>.</p>
+      <p>По всем вопросам: Telegram <b>@jsonVSC</b>.</p>
     </div>
   </div>
 </div>
 
-<!-- ==================== MODAL: КОНФИДЕНЦИАЛЬНОСТЬ ==================== -->
 <div class="modal" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
   <div class="modal-box">
     <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
@@ -854,20 +806,16 @@ code{
         <li>При переходе по внешней ссылке в мессенджер Telegram обработка данных регулируется
             <b>политикой конфиденциальности самого мессенджера Telegram</b> и не относится к настоящему сайту.</li>
         <li>Используя сайт, вы соглашаетесь с настоящей политикой. Вопросы можно задать
-            в Telegram: <b>@jasssonWILD</b>.</li>
+            в Telegram: <b>@jsonVSC</b>.</li>
       </ol>
     </div>
   </div>
 </div>
 
 <script>
-/* ============================================================
-   0. НАВИГАЦИЯ, МОДАЛКИ, FAQ
-   ============================================================ */
 (function () {
   'use strict';
 
-  /* --- Бургер --- */
   var burger = document.getElementById('burger');
   var nav = document.getElementById('nav');
   if (burger && nav) {
@@ -885,7 +833,6 @@ code{
     });
   }
 
-  /* --- Модальные окна --- */
   function openModal(id) {
     var m = document.getElementById(id);
     if (!m) return;
@@ -910,7 +857,6 @@ code{
     if (e.key === 'Escape') closeModals();
   });
 
-  /* --- FAQ табы --- */
   var tabs = document.querySelectorAll('#faqTabs .tab');
   var items = document.querySelectorAll('#faqList .faq-item');
   tabs.forEach(function (tab) {
@@ -927,13 +873,9 @@ code{
 })();
 
 
-/* ============================================================
-   1. ИГРА: ARENA // jsonCODE — Ч/Б версия
-   ============================================================ */
 (function () {
   'use strict';
 
-  /* ---------- DOM ---------- */
   var canvas = document.getElementById('gameCanvas');
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
@@ -950,15 +892,13 @@ code{
   var btnRestart = document.getElementById('btnRestart');
   var heroPlay = document.getElementById('heroPlay');
 
-  /* ---------- Константы ---------- */
   var STORE_KEY = 'jsoncode_arena_v2';
   var TAU = Math.PI * 2;
 
-  /* ---------- Состояние ---------- */
   var W = 800, H = 480;
 
   var state = {
-    mode: 'idle',            // idle | running | paused | upgrade | over
+    mode: 'idle',
     wave: 0,
     score: 0,
     player: null,
@@ -975,7 +915,6 @@ code{
     lastTs: 0
   };
 
-  /* ---------- Виртуальные стики (touch) ---------- */
   function makeStick() {
     return { id: null, active: false, bx: 0, by: 0, kx: 0, ky: 0, nx: 0, ny: 0 };
   }
@@ -983,9 +922,6 @@ code{
   var stickAim = makeStick();
   var STICK_RADIUS = 52;
 
-  /* ============================================================
-     ХЕЛПЕР: СЕГМЕНТ vs КРУГ (swept collision)
-     ============================================================ */
   function segmentHitsCircle(x1, y1, x2, y2, cx, cy, r) {
     var dx = x2 - x1, dy = y2 - y1;
     var fx = x1 - cx, fy = y1 - cy;
@@ -1001,9 +937,6 @@ code{
     return (t1 >= 0 && t1 <= 1) || (t2 >= 0 && t2 <= 1) || (t1 < 0 && t2 > 1);
   }
 
-  /* ============================================================
-     LOCALSTORAGE
-     ============================================================ */
   function getScores() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
@@ -1024,9 +957,6 @@ code{
     return a.length ? (a[0].score || 0) : 0;
   }
 
-  /* ============================================================
-     РАЗМЕР КАНВАСА
-     ============================================================ */
   function resizeCanvas() {
     var rect = canvas.getBoundingClientRect();
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1043,9 +973,6 @@ code{
     }
   }
 
-  /* ============================================================
-     HUD
-     ============================================================ */
   function updateHud() {
     var p = state.player;
     if (p) {
@@ -1064,9 +991,6 @@ code{
     bestText.textContent = bestScore();
   }
 
-  /* ============================================================
-     ЧАСТИЦЫ
-     ============================================================ */
   function spawnParticles(x, y, count, color, speed) {
     if (state.particles.length > 420) return;
     for (var i = 0; i < count; i++) {
@@ -1084,9 +1008,6 @@ code{
     }
   }
 
-  /* ============================================================
-     ИГРОК
-     ============================================================ */
   function createPlayer() {
     return {
       x: W / 2, y: H / 2, r: 13,
@@ -1106,7 +1027,6 @@ code{
     var p = state.player;
     var n = p.shots;
     var spread = 0.11;
-    /* Небольшой отступ от центра — пуля не появляется "за" врагом в упор */
     var spawnOff = p.r * 0.55;
 
     for (var i = 0; i < n; i++) {
@@ -1142,9 +1062,6 @@ code{
     }
   }
 
-  /* ============================================================
-     ВРАГИ (оттенки серого)
-     ============================================================ */
   var ENEMY_TYPES = {
     chaser: { color: '#b8b8b8', r: 13, hp: 20, speed: 72,  dmg: 9,  score: 10 },
     fast:   { color: '#8a8a8a', r: 9,  hp: 13, speed: 138, dmg: 6,  score: 15 },
@@ -1200,9 +1117,6 @@ code{
     updateHud();
   }
 
-  /* ============================================================
-     ВОЛНЫ И УЛУЧШЕНИЯ
-     ============================================================ */
   function nextWave() {
     state.wave++;
     state.spawnLeft = 4 + Math.floor(state.wave * 2);
@@ -1230,9 +1144,6 @@ code{
     return copy.slice(0, n);
   }
 
-  /* ============================================================
-     ЭКРАНЫ / ОВЕРЛЕИ
-     ============================================================ */
   function hideOverlay() {
     overlay.classList.remove('show');
     overlay.innerHTML = '';
@@ -1335,9 +1246,6 @@ code{
     updateHud();
   }
 
-  /* ============================================================
-     УПРАВЛЕНИЕ ЖИЗНЕННЫМ ЦИКЛОМ
-     ============================================================ */
   function startGame() {
     resizeCanvas();
     state.player = createPlayer();
@@ -1376,9 +1284,6 @@ code{
     if (btnPause) btnPause.textContent = 'Пауза';
   }
 
-  /* ============================================================
-     ВВОД: КЛАВИАТУРА
-     ============================================================ */
   var MOVE_KEYS = ['w', 'a', 's', 'd', 'ц', 'ф', 'ы', 'в', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
 
   document.addEventListener('keydown', function (e) {
@@ -1414,9 +1319,6 @@ code{
     resetStick(stickAim);
   });
 
-  /* ============================================================
-     ВВОД: УКАЗАТЕЛЬ / ТАЧ
-     ============================================================ */
   function resetStick(s) {
     s.id = null; s.active = false;
     s.nx = 0; s.ny = 0;
@@ -1506,9 +1408,6 @@ code{
     if (e.pointerType === 'mouse') state.mouse.down = false;
   });
 
-  /* ============================================================
-     КНОПКИ HUD
-     ============================================================ */
   if (btnStart) {
     btnStart.addEventListener('click', function () {
       if (state.mode === 'paused') { resumeGame(); return; }
@@ -1533,9 +1432,6 @@ code{
     });
   }
 
-  /* ============================================================
-     ОБНОВЛЕНИЕ ЛОГИКИ
-     ============================================================ */
   function update(dt) {
     var p = state.player;
     if (!p) return;
@@ -1544,7 +1440,6 @@ code{
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 55);
     if (p.flash > 0) p.flash -= dt;
 
-    /* --- движение --- */
     var mx = 0, my = 0;
     var k = state.keys;
     if (k['w'] || k['ц'] || k['arrowup']) my -= 1;
@@ -1564,7 +1459,6 @@ code{
     p.x = Math.max(pad, Math.min(W - pad, p.x));
     p.y = Math.max(pad, Math.min(H - pad, p.y));
 
-    /* --- прицел --- */
     var aimSet = false;
     if (stickAim.active) {
       var am = Math.sqrt(stickAim.nx * stickAim.nx + stickAim.ny * stickAim.ny);
@@ -1579,7 +1473,6 @@ code{
       if (Math.abs(adx) + Math.abs(ady) > 2) p.aim = Math.atan2(ady, adx);
     }
 
-    /* --- стрельба --- */
     p.cd -= dt;
     var aimMag = Math.sqrt(stickAim.nx * stickAim.nx + stickAim.ny * stickAim.ny);
     var firing = state.mouse.down || (stickAim.active && aimMag > 0.25);
@@ -1588,7 +1481,6 @@ code{
       p.cd = p.fireRate;
     }
 
-    /* --- пули (swept collision) --- */
     for (var i = state.bullets.length - 1; i >= 0; i--) {
       var b = state.bullets[i];
       var prevX = b.x, prevY = b.y;
@@ -1616,7 +1508,6 @@ code{
       if (hit) state.bullets.splice(i, 1);
     }
 
-    /* --- враги --- */
     for (var m = state.enemies.length - 1; m >= 0; m--) {
       var en = state.enemies[m];
       if (en.flash > 0) en.flash -= dt;
@@ -1648,7 +1539,6 @@ code{
       }
     }
 
-    /* --- расталкивание врагов --- */
     for (var a1 = 0; a1 < state.enemies.length; a1++) {
       var ea = state.enemies[a1];
       for (var a2 = a1 + 1; a2 < state.enemies.length; a2++) {
@@ -1667,8 +1557,6 @@ code{
       }
     }
 
-    /* --- принудительная минимальная дистанция до игрока ---
-       чтобы враги не «залезали» внутрь и пули всегда их доставали */
     for (var n = 0; n < state.enemies.length; n++) {
       var en2 = state.enemies[n];
       var minPlayerDist = p.r + en2.r - 7;
@@ -1681,7 +1569,6 @@ code{
       }
     }
 
-    /* --- частицы --- */
     for (var pi = state.particles.length - 1; pi >= 0; pi--) {
       var pt = state.particles[pi];
       pt.x += pt.vx * dt;
@@ -1692,7 +1579,6 @@ code{
       if (pt.life <= 0) state.particles.splice(pi, 1);
     }
 
-    /* --- спавн --- */
     if (state.spawnLeft > 0) {
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) {
@@ -1702,7 +1588,6 @@ code{
       }
     }
 
-    /* --- конец волны --- */
     if (state.spawnLeft <= 0 && state.enemies.length === 0 && state.mode === 'running') {
       state.mode = 'upgrade';
       resetStick(stickMove);
@@ -1716,9 +1601,6 @@ code{
     updateHud();
   }
 
-  /* ============================================================
-     РЕНДЕР
-     ============================================================ */
   function drawGrid() {
     ctx.strokeStyle = 'rgba(255,255,255,0.035)';
     ctx.lineWidth = 1;
@@ -1745,7 +1627,6 @@ code{
     ctx.fill();
     ctx.restore();
 
-    /* ствол */
     ctx.strokeStyle = '#d8d8d8';
     ctx.lineWidth = 4;
     ctx.lineCap = 'round';
@@ -1754,13 +1635,11 @@ code{
     ctx.lineTo(p.x + Math.cos(p.aim) * (p.r + 11), p.y + Math.sin(p.aim) * (p.r + 11));
     ctx.stroke();
 
-    /* ядро */
     ctx.fillStyle = '#0a0a0a';
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r * 0.46, 0, TAU);
     ctx.fill();
 
-    /* индикатор HP */
     var pct = p.hp / p.maxHp;
     if (pct < 0.999) {
       ctx.strokeStyle = pct > 0.5 ? '#f0f0f0' : (pct > 0.25 ? '#c0c0c0' : '#a0a0a0');
@@ -1918,9 +1797,6 @@ code{
     ctx.strokeRect(1, 1, W - 2, H - 2);
   }
 
-  /* ============================================================
-     ЦИКЛ
-     ============================================================ */
   function loop(ts) {
     requestAnimationFrame(loop);
 
@@ -1936,9 +1812,6 @@ code{
     render();
   }
 
-  /* ============================================================
-     ИНИЦИАЛИЗАЦИЯ
-     ============================================================ */
   resizeCanvas();
   updateHud();
   showIdleOverlay();
